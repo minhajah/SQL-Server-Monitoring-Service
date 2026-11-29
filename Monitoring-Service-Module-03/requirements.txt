@@ -1,0 +1,2 @@
+# Proposed pinned dependency for Python 3.12 Windows x64; offline wheel validation pending.
+pyodbc==5.2.0
