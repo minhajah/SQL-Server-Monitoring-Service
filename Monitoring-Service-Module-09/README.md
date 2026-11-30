@@ -1,0 +1,9 @@
+# Module 09 – Error Handling
+
+Version 0.9.0. Additive increment; preserve Modules 01–08. Overlay module folders in numerical order in a separate integration directory.
+
+`SupervisedPoller` wraps Module 08 `PilotPoller`. It enforces a global consecutive unsuccessful collection limit (default 3, FAILED or PARTIAL; IDLE does not reset; SUCCESS resets). It stops permanently on exceptions or uncertain outcomes, preserving the original reconciliation token. No automatic circuit reset. SQL repository due scheduling and backoff remain authoritative; subsequent ticks may select eligible assignments, never replay a transaction. Module 07 masks underlying collection errors, so distinguishing connection errors from timeouts and targeted retry policies requires a future integration change. No exception-text parsing, no direct SQL retry, no new dependencies.
+
+`inspect_run` is a read-only manual operator aid. Stop polling and use a fresh, explicitly approved dedicated autocommit repository connection. Requires SELECT on CollectionRuns columns CollectionRunID, RunStatus, RunToken; the frozen collector role does not grant this access. Use an existing authorized operator account; no grants or SQL changes are included. Caller closes the connection. A missing token is not proof of non-execution. RUNNING or an unknown outcome requires manual reconciliation against the original token and existing SQL recovery procedures before restart. Do not mark failed or replay automatically. No durable token journal yet (logging/recovery work remains). No production activation, no new CLI, no changes to existing collector holds. Global breaker is deliberately conservative and not per-instance.
+
+Tests: `python -m unittest discover -s tests -v` from merged directory. Simulated only; real SQL, permissions, Windows Python 3.12 and failure injection remain pending. Module 21 SQL Script Library remains planned.
