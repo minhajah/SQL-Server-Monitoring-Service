@@ -1,0 +1,142 @@
+{
+  "Monitoring-Service-Module-01": {
+    "requirements.txt": "8b8fbb9a0e5dc3d2ff15be282128c799102988e439de3442fa66e35f8220cb62",
+    "monitoring_service/__init__.py": "b136cf6ad378d7e4a420446518a2a068b4d8613289889d1f048e81ae7ccdf246",
+    "monitoring_service/__main__.py": "29271ddeeb9ee1d8152d20ccab3ac51994e1d8b3a0ce6c88ddef4a9ead01cc17",
+    "tests/test_foundation.py": "07f05cdd7b655289583cc78e8a582ca9cefe4fb6c9ae482aae55d3579ec8baf8"
+  },
+  "Monitoring-Service-Module-02": {
+    "monitoring_service/__init__.py": "1837926b562168fd59387bc840519bd67b3f7cf3d5d1aa458755cf66f6457afe",
+    "monitoring_service/__main__.py": "b5458a7855d7875411f5b860cdcf2122f22a3a8da70eee86bbe40c376653af0b",
+    "monitoring_service/config/__init__.py": "5dcd4d732e50e586e79f682ee54cc70cc9ef2a948f3d276b7008f196ecb4f72d",
+    "monitoring_service/config/loader.py": "1411236669b77366e9f29eb277643c28b277429ab1dee380574bc6e704bfb168",
+    "monitoring_service/config/models.py": "6036b465c4e9043ee5740fb9e81f9aa7eea7496a8c026ad12f504994bc59d66f",
+    "config/.gitignore": "330f0952dc0176959a9bb9b56067e2b8f01670be8164ecc966bec782bbf02e0f",
+    "config/settings.example.json": "f4229fb6c9ef01dee86b7dee8f239ef792432250e47437a5445f560db2612252",
+    "tests/test_config.py": "05abe3919460fa77d72edef0ce3633c9ce336dc5cb3ab266dfc9b08e6ffa1381"
+  },
+  "Monitoring-Service-Module-03": {
+    "monitoring_service/__init__.py": "1671e7c6192901f09cf225dafb0ee75817aa0cb3ce7e09a7b3d00cdb5d5f0d0e",
+    "monitoring_service/__main__.py": "25117e6e96f53ab7678b2c7be42ee9e094e7cfe43516936a92e859124ffb8b9c",
+    "monitoring_service/database/__init__.py": "5f30af08636db5e3611b15873408c103a3dad87d12a6df40abab92727bed59fe",
+    "monitoring_service/database/connection.py": "14455e9c58b0a1d7b07fa6733a1d37ccd493b2af1d659001cf22939dc716f827",
+    "requirements.txt": "90f9abc0152f8b49d9ec437fc076ed8803b2f819e950dcabcaa5192d32b43b47",
+    "tests/test_database.py": "52f9fee9d5a1fd98a7a97bd0f3a44df9000c2db592d619ab334f09a70227d16a"
+  },
+  "Monitoring-Service-Module-04": {
+    "monitoring_service/__init__.py": "31f07bc26de352023a9106da5db34798057542bbf277fabd0d2bd2745397ed90",
+    "monitoring_service/collectors/__init__.py": "ad7b7e07d765ba921b0a0861e4da2f9abe39d21cf0679856d3a79ed3057648bf",
+    "monitoring_service/collectors/runner.py": "053cea95b5097483080750f4c8c8f656a569e6410ba05511710731ae0ea5de99",
+    "sql/collectors/01-Instance-Health-Collector.sql": "600c9f493e244cb2a1be04e557b689ed6fb1dc7eaff649de82375d947e542a4b",
+    "sql/collectors/02-Database-Health-Collector.sql": "12bf98f0558ea0894ba7ce02fac99e99d605ade6765f189704339e7be981e4df",
+    "sql/collectors/03-CPU-Collector.sql": "17053c66c2f4f6545332a1fe1d787d1a32d78866abf21fe575b894e304d53275",
+    "sql/collectors/04-Memory-Collector.sql": "adad9b1f3ba0e759101211c1eef2a1b94cde2b8749bb2a020be1bcbd82a64702",
+    "sql/collectors/05-Storage-Collector.sql": "6a647b55646628ec4d7286a8c6d84fbc1acd6caff8e87985addbc17455f89ae9",
+    "sql/collectors/06-Backup-Collector.sql": "2dc20b4fa5bfad211e3dc1297aafc691f490d2915d039476957a2191edb635fe",
+    "sql/collectors/07-HA-Health-Collector.sql": "5162b7ee5437c84cfc0a3f49136d36525be2f1035fd6f4026d5523b248f1a45d",
+    "sql/collectors/08-SQL-Agent-Collector.sql": "7766123cb7f48600a6c9e597220c78694369b8df6a1492370bb6aa682b9fbdca",
+    "sql/collectors/09-Blocking-Collector.sql": "d37823924e81bf78b01e23cb10e0856f1dc9dbf96c71f9087a84be04fd0bca8d",
+    "sql/collectors/10-Transaction-Log-Collector.sql": "ac36e49ba4c8742b36c85dfe90cf1e86ac26c68701352476be8f7d2e8071fee7",
+    "sql/collectors/11-Deadlock-Collector.sql": "0468ba4db5aa39b617267b086cbcbe1f54f6c424e644dc2f8969d97e65c0b0ac",
+    "sql/collectors/12-Error-Log-Collector.sql": "020ce8b3385203fcc290c7112f7bb6d74467b5eb0f6fd575469a8e7cb8b85afd",
+    "sql/collectors/13-Wait-Statistics-Collector.sql": "34393476510882669e9b6c6d9ddd5921ede495bce512a2b46c23ead6f6855f7a",
+    "sql/collectors/14-TempDB-Collector.sql": "3e83f981c31a5fca574a648692de20cd840e088f3e17f3f2c1dbc4d33ae7fe59",
+    "sql/collectors/15-Long-Running-Query-Collector.sql": "3ce1b766be77095c3f22860d9ee16c702ab06c913d5b371c7125c569703032d6",
+    "sql/collectors/16-SQL-Agent-History-Collector.sql": "305fed58965f7ee65191580ef306a6f64aeea0f5d784ed420c3bcba04ec90336",
+    "sql/collectors/manifest.json": "139ce6413a8f4a7a2c2aa71c5cef91ebcf0ff71bd7e6246f26be41ce66ffc6a2",
+    "tests/test_collectors.py": "464e627e7440d1de4581cdad38405f50df43c1f2960f023ea63aae24a61fe781"
+  },
+  "Monitoring-Service-Module-05": {
+    "monitoring_service/__init__.py": "cf32a96c6df891ca596e25e5dbe533bbbd34fee9699e17f348c417332068a128",
+    "monitoring_service/validation/__init__.py": "d61cedfb85597cea1506027345a11dc58789a83bbe3fcea4e5a828df906614f6",
+    "monitoring_service/validation/catalog.py": "d74f8722275b0c3ab913c02862396b774834616efd7ad7b7ced899ad9ff14e99",
+    "monitoring_service/validation/metrics.py": "fd4a6190ea0c03df00edfa6d5434333faafa0a8f22913db2e52b35c00230aa58",
+    "tests/test_metrics.py": "65892575de5ee40e38c966006e0c20e2a54d07c3a08d132ffe16f9f403f5351d"
+  },
+  "Monitoring-Service-Module-06": {
+    "monitoring_service/__init__.py": "8de55a8a20f736cbad222701797ed65717672f26d52406d498ac0c669d0f0b15",
+    "monitoring_service/repository/__init__.py": "1aeec4273c104bb70edb1b0ec17c37621a2f5752d53c65966029d0e3e9e411de",
+    "monitoring_service/repository/store.py": "f250c7a9c6dc1c0cd2eb3314baa5b65713ec4446aa0c5ec25233fd8eec5f5572",
+    "tests/test_repository.py": "0f87bb746b317b13308f04e911b4c336a8c8b7b2934733d2a8681fa10e12ed7b"
+  },
+  "Monitoring-Service-Module-07": {
+    "monitoring_service/__init__.py": "7c19c9c1d2ad9bca9170376c5154af8e0afc9227e20bd428c40aebf5eb0cd9ee",
+    "monitoring_service/scheduler/__init__.py": "ead58d80af8f11dc5ec9ba81373458942418aab51c00bbf62ad3c98a96818ad3",
+    "monitoring_service/scheduler/engine.py": "d991f726c762e8688169f48c595b158e862dab37ca8a45652aeba8c728c309bb",
+    "tests/test_scheduler.py": "da0c1efebdb723397ddce82874c4182e454dc67a6bfe37d30a1f94180937a640"
+  },
+  "Monitoring-Service-Module-08": {
+    "monitoring_service/__init__.py": "c3e4b962828820f3cf2f603002e78ebff35eb200e0bfa03c0b1e7461e1a8c285",
+    "monitoring_service/scheduler/polling.py": "f72bb7b4f3ac079959be451a6ce0fbb649c99148f813e1241c36a47166751e5d",
+    "tests/test_polling.py": "806c561797d0226ff4c10aa1c5d1b0e011e0b6845d3b18e377566b29a77aa134"
+  },
+  "Monitoring-Service-Module-09": {
+    "monitoring_service/__init__.py": "6879aa0cea368e83459a3892799fae1bf26c97307e01df014430b333dc84e282",
+    "monitoring_service/scheduler/recovery.py": "34a4f029c89c2ab611d989897c7d14710fe8be1a1c3b45afeec3ba797af33fc5",
+    "tests/test_recovery.py": "7757162c495dcf89ea8e56f8a504fda2fbeca0a3fc6b882e052d74183cf31e68"
+  },
+  "Monitoring-Service-Module-10": {
+    "monitoring_service/__init__.py": "423aebbb2a1dbcb450ac03a3f45283a0abbccbe07930747e087380adfb5b0e38",
+    "monitoring_service/incremental/state.py": "44d2f10c422c56b72a8c7cf66add56eba15d7bb7bb0de7b5319a10f60b23fc43",
+    "monitoring_service/incremental/__init__.py": "3e2e232ffcd0595e36fc5506c79f05d3a7f33e7c8a1ffbd99e55b26fa16f8530",
+    "tests/test_incremental.py": "efe3ae9e4195dcfd2b262f6143fbb0014eebac013d9e75dffc72d0d57932ffa6"
+  },
+  "Monitoring-Service-Module-11": {
+    "tests/test_app_logging.py": "51c40ea8ff33bc3020acc8d04169603a9a9ed2fda66784fc9c5c45c1e65aefb2",
+    "monitoring_service/__init__.py": "116938c99e38692363f75989d5641ab87f15c03bc1b9167fb1500ed9221dddff",
+    "monitoring_service/app_logging/__init__.py": "ccfb8e748a736353a357adaf87a26657a77c31a65e4c2a12bab0700cf4403ec4",
+    "monitoring_service/app_logging/events.py": "bcb7c7d93d16617db36f774b07b683c61acd7f9dbe6df4b3a75e8605d5d71f2b"
+  },
+  "Monitoring-Service-Module-12": {
+    "tests/test_health.py": "67718d0b27b3331aa7d7e7557bed1e9a681d99a9446c05f2c5cae6db8050e6c1",
+    "monitoring_service/health/__init__.py": "9ac6468e41821753ee1429da35c639517b758eb536c1440f97b2b72bfc939ec7",
+    "monitoring_service/health/status.py": "5a52c5341b36492b24ae15aac37b3dcb80b8a01768ba63355f5fad5073d09a1c",
+    "monitoring_service/__init__.py": "53a91a7ffc19ef4d7106f4ed67efa29e6fe26356bd5da9d0db164121bc35e0e4"
+  },
+  "Monitoring-Service-Module-13": {
+    "tests/test_alerts.py": "182ce863a07c259547c7bc1ffce5db1257c34a03b6f2eca61d5b5928c0bdf671",
+    "monitoring_service/alerts/rules.py": "3502fd810e490c4f1b8d9067734ba824920e74ba39dcd0a5b38073c8a92b8696",
+    "monitoring_service/alerts/__init__.py": "f2dc3429d7336c635ba087b49257993691508c14b01d9ca05db51f656eac38ba",
+    "monitoring_service/__init__.py": "e1cf8caa0ef766e488dbec62caa28ae5f93371191f4a8a17c40fdfbc513e33c7"
+  },
+  "Monitoring-Service-Module-14": {
+    "monitoring_service/__init__.py": "cc7ab50fa18f057d26af835be6285e460ca89430aef5e02083f49e2bf09e5043",
+    "monitoring_service/notifications/__init__.py": "8de5388fc921572f2c35fe0bcc5af1854d9a81f9cc7ccd8a916da7ae24a40ec6",
+    "monitoring_service/notifications/emailer.py": "91d1e13a0163091e15c49874767c806f93704c353a0602cb91b16b5e595376bf",
+    "tests/test_emailer.py": "b7d76fef624859a5b8448eac03f9d2328ef6fe7e19de502c094a863c9614e8a6"
+  },
+  "Monitoring-Service-Module-15": {
+    "monitoring_service/__init__.py": "41c798fbdbd894578a5eb57268126aba9dea4fc988db85152d2392ff3472410c",
+    "monitoring_service/reporting/__init__.py": "6c13001d5417165592c31c042c50c572ad06ff6801824186cd48d5844ad5cea4",
+    "monitoring_service/reporting/html.py": "5aa601f66ff2369733f9b49389a1ecbe8307165c27a123fb42623be6da81e42c",
+    "tests/test_reporting.py": "e151b1b6d22778b76aafb4891679727fb8fd51bf8a74cec74180d1a8a0ee833d"
+  },
+  "Monitoring-Service-Module-16": {
+    "monitoring_service/__init__.py": "61b085d8c18ac456037c9a4d15c20fddc019e7cb00a81f08703daaebeb2d06dc",
+    "monitoring_service/dashboard/__init__.py": "bd16d25c5742fb9835d54a0cefcb33f64ba63c363442145b8c1016b297bd956a",
+    "monitoring_service/dashboard/page.py": "8de81002b6b1d68cee06e37b44bfce1db0535a331dad20d10952ee317a5a64e1",
+    "tests/test_dashboard.py": "da2a746a7902479a2700511ffa19c2a4f25a92c3d0253a3ee9b6bf4931f3e58a"
+  },
+  "Monitoring-Service-Module-17": {
+    "monitoring_service/__init__.py": "470f12e2263e4fe61b0c1bb38c9faf0ff030312465a044280d45dc5bb0ca1bf9",
+    "monitoring_service/maintenance/__init__.py": "9d6c340a70ffd5570b2750f4e196e9ee9bc66306fc078a9fc4c2e169bad0acfc",
+    "monitoring_service/maintenance/inspect.py": "f7df9064b5b0f4e67e6df470a991e630a2959dc266d8494b2d166b81a9acaa38",
+    "tests/test_maintenance.py": "7827b577c0bd39947fd5e6b5d80b651adac8f3c8533b65e4aec6000520bb52c2"
+  },
+  "Monitoring-Service-Module-18": {
+    "monitoring_service/__init__.py": "b42d287ca372bcc3125d4c1585b1eba140039d8c92ab341a367e09f6e72b6233",
+    "monitoring_service/service/__init__.py": "5d124ea14ca0eed8990b9b1c4e2feb0a57521c0764ca7bf09042dd4b6761811c",
+    "monitoring_service/service/host.py": "1b8c0f61d5296441672dc2804df6e3d1a38761adc4c408ccb02d9b151698bde6",
+    "tests/test_service.py": "6cc2b97f550929134da86e543e61b4cf33406bf3e0c42aa49a8d35057f016829"
+  },
+  "Monitoring-Service-Module-19": {
+    "requirements.txt": "c03d6642801abe7047b797a3d57439123760e59ccce96218ffac3b533d91ac7e",
+    "monitoring_service/__init__.py": "67d5b577835bdb61264702f15a0bca9c47b9d0950938a5fe1c6d6ae659659603",
+    "monitoring_service/__main__.py": "77453a98e183af03d23f18fa364ed5d76bc2571e1b064166f07b61eed7d12394",
+    "config/settings.example.json": "7971352114a371bdf954f7720e108afe8b0d8d0107af29750d133df5d8af18e5",
+    "tests/test_foundation.py": "538250054df40fc69cc9a27b525482d77b6e0d8bafb71bdefdc7097e67aa8851",
+    "monitoring_service/config/loader.py": "5e45dcb2c8670bc000e35747b6f5c0c6b160b66c895fa6d109c2a7be41e47331",
+    "monitoring_service/database/connection.py": "d6e16fe411bc8457b58c5446c57ceb1d1fe72b39d418c38759670533b1738799",
+    "tests/test_deployment_compat.py": "6e61723108a6d641e09188e78cb43070b4e9e37c817ec6691a941fc424b1d781"
+  }
+}
