@@ -1,0 +1,749 @@
+{
+  "scripts": [
+    {
+      "id": "OPT-01-01",
+      "title": "Server Inventory",
+      "category": "01-Server-Inventory",
+      "description": "Collect SQL Server instance and hardware details",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/01-Server-Inventory.sql",
+      "sha256": "7037f2fe27082dac51448b1905d396a2f3188c221a55ef7ac60c4561f7b8d48f",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "server-inventory",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-01-02",
+      "title": "Database Inventory",
+      "category": "01-Server-Inventory",
+      "description": "Collect database inventory and size information",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/02-Database-Inventory.sql",
+      "sha256": "6f1262cdffde0e7b67ca2245d8d26d2775b7089a4a68d5c41aee9b445e179820",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "database",
+        "server-inventory",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-01-03",
+      "title": "Storage Inventory",
+      "category": "01-Server-Inventory",
+      "description": "Collect disk and database file inventory",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/03-Storage-Inventory.sql",
+      "sha256": "90e297e251b61a0fbfa341b0d8e475b0234e77ad236b300d43e8f2dcc31b4a4c",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "capacity",
+        "disk",
+        "io",
+        "server-inventory",
+        "sql-server",
+        "storage"
+      ]
+    },
+    {
+      "id": "OPT-01-04",
+      "title": "HA DR Inventory",
+      "category": "01-Server-Inventory",
+      "description": "Collect HA/DR and Availability Group details",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/04-HA-DR-Inventory.sql",
+      "sha256": "78df733da4b744b5f60b898ee76d8bf69b07f7cd07965624614ff38651889fcb",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "always-on",
+        "availability-group",
+        "ha-dr",
+        "replica",
+        "server-inventory",
+        "sql-server",
+        "synchronization"
+      ]
+    },
+    {
+      "id": "OPT-01-05",
+      "title": "SQL Agent Inventory",
+      "category": "01-Server-Inventory",
+      "description": "Collect SQL Server Agent job inventory",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/05-SQL-Agent-Inventory.sql",
+      "sha256": "94a82496574d97657e8cdbda546a621baa90f2399708f0b253273ffd0efbef3d",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "job-history",
+        "jobs",
+        "server-inventory",
+        "sql-agent",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-01-06",
+      "title": "Server Services",
+      "category": "01-Server-Inventory",
+      "description": "Collect SQL Server service configuration",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/06-Server-Services.sql",
+      "sha256": "74a851671cebdd8f1b4fde9640a1d61c9439cfb18854aab90b2e3398dc45970f",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "server-inventory",
+        "services",
+        "sql-server",
+        "startup"
+      ]
+    },
+    {
+      "id": "OPT-01-07",
+      "title": "Consolidated Inventory Report",
+      "category": "01-Server-Inventory",
+      "description": "Generate consolidated inventory summary",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/07-Consolidated-Inventory-Report.sql",
+      "sha256": "d1ccc0b6edaf24e20854456bc3f2462e6e3ddbdac1b5797d07d69b4c8971c1c8",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "html",
+        "reporting",
+        "server-inventory",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-01-08",
+      "title": "HTML Inventory Report",
+      "category": "01-Server-Inventory",
+      "description": "Generate HTML server inventory report",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/01-Server-Inventory/08-HTML-Inventory-Report.sql",
+      "sha256": "214a0c0ccdeb52eede9b8451ce3cedc6a961fda1874cc72c49b052608c483f20",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "html",
+        "reporting",
+        "server-inventory",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-01",
+      "title": "Server Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Collect SQL Server configuration baseline",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/01-Server-Configuration.sql",
+      "sha256": "194c27c38cdfef0dcbc8e27001564628ecda63e33898e1f3cc5d5af9553f7ba8",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-02",
+      "title": "Memory Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Assess SQL Server memory configuration and pressure",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/02-Memory-Configuration.sql",
+      "sha256": "ae16cf8dc65dbbff988a4a87d23f24ee4f0790f6cd0cac68d08b9e1be32d62ff",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "memory",
+        "memory-pressure",
+        "performance",
+        "ram",
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-03",
+      "title": "MAXDOP Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Assess MAXDOP and parallelism configuration",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/03-MAXDOP-Configuration.sql",
+      "sha256": "d07e2270d049bc9f7baa808643311bf6b397012d0b275813c55a99db9597f164",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "cpu",
+        "maxdop",
+        "parallelism",
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-04",
+      "title": "TempDB Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Assess TempDB configuration and utilization",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/04-TempDB-Configuration.sql",
+      "sha256": "3b65845a26d673e569bb5a127af803793ad40fc9d5e25a618ac9fe5fc3c8f3f4",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "performance",
+        "server-configuration",
+        "sql-server",
+        "tempdb"
+      ]
+    },
+    {
+      "id": "OPT-02-05",
+      "title": "Security Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Assess instance-level security configuration",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/05-Security-Configuration.sql",
+      "sha256": "0c4c87dd1621ce49c3fc002ddd695919341d627d68d20152223050cd53d387df",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "audit",
+        "permissions",
+        "security",
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-06",
+      "title": "Advanced Configuration",
+      "category": "02-Server-Configuration",
+      "description": "Assess advanced SQL Server configuration",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/06-Advanced-Configuration.sql",
+      "sha256": "b0a8531ab73379d0b75fc39f50ae81ab96e1a4fc5ef51df5b398126ac9b4074e",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-07",
+      "title": "Configuration Assessment",
+      "category": "02-Server-Configuration",
+      "description": "Generate consolidated configuration findings",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/07-Configuration-Assessment.sql",
+      "sha256": "bfa1b1e45edaa26106b1af9b45d36991f76b2dfc37f232dde255b7be1f5ee2b9",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-02-08",
+      "title": "HTML Configuration Report",
+      "category": "02-Server-Configuration",
+      "description": "Generate standalone HTML configuration assessment",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/02-Server-Configuration/08-HTML-Configuration-Report.sql",
+      "sha256": "5abc62c1a95f78ee53ce2e5369b6fa333aefed2d8a9814fdc11ca8d14cd98871",
+      "risk": "ASSESSMENT — review before execution",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "html",
+        "reporting",
+        "server-configuration",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-01",
+      "title": "Instance Health Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect SQL Server instance health metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/01-Instance-Health-Collector.sql",
+      "sha256": "600c9f493e244cb2a1be04e557b689ed6fb1dc7eaff649de82375d947e542a4b",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-02",
+      "title": "Database Health Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect database health and availability metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/02-Database-Health-Collector.sql",
+      "sha256": "12bf98f0558ea0894ba7ce02fac99e99d605ade6765f189704339e7be981e4df",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "database",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-03",
+      "title": "CPU Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect CPU utilization and scheduler metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/03-CPU-Collector.sql",
+      "sha256": "17053c66c2f4f6545332a1fe1d787d1a32d78866abf21fe575b894e304d53275",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "cpu",
+        "data-collection",
+        "high-cpu",
+        "performance",
+        "processor",
+        "scheduler",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-04",
+      "title": "Memory Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect memory utilization and pressure metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/04-Memory-Collector.sql",
+      "sha256": "adad9b1f3ba0e759101211c1eef2a1b94cde2b8749bb2a020be1bcbd82a64702",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "memory",
+        "memory-pressure",
+        "performance",
+        "ram",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-05",
+      "title": "Storage Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect storage capacity and disk I/O metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/05-Storage-Collector.sql",
+      "sha256": "6a647b55646628ec4d7286a8c6d84fbc1acd6caff8e87985addbc17455f89ae9",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "capacity",
+        "data-collection",
+        "disk",
+        "io",
+        "sql-server",
+        "storage"
+      ]
+    },
+    {
+      "id": "OPT-26-06",
+      "title": "Backup Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect database backup history and compliance metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/06-Backup-Collector.sql",
+      "sha256": "2dc20b4fa5bfad211e3dc1297aafc691f490d2915d039476957a2191edb635fe",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "backup",
+        "data-collection",
+        "recovery",
+        "restore",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-07",
+      "title": "HA Health Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect Always On and basic FCI health metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/07-HA-Health-Collector.sql",
+      "sha256": "5162b7ee5437c84cfc0a3f49136d36525be2f1035fd6f4026d5523b248f1a45d",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "always-on",
+        "availability-group",
+        "data-collection",
+        "ha-dr",
+        "replica",
+        "sql-server",
+        "synchronization"
+      ]
+    },
+    {
+      "id": "OPT-26-08",
+      "title": "SQL Agent Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect SQL Agent service and job health metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/08-SQL-Agent-Collector.sql",
+      "sha256": "7766123cb7f48600a6c9e597220c78694369b8df6a1492370bb6aa682b9fbdca",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "job-history",
+        "jobs",
+        "sql-agent",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-09",
+      "title": "Blocking Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect blocking and active transaction metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/09-Blocking-Collector.sql",
+      "sha256": "d37823924e81bf78b01e23cb10e0856f1dc9dbf96c71f9087a84be04fd0bca8d",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "blocking",
+        "data-collection",
+        "locks",
+        "performance",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-10",
+      "title": "Transaction Log Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect transaction log utilization and health metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/10-Transaction-Log-Collector.sql",
+      "sha256": "ac36e49ba4c8742b36c85dfe90cf1e86ac26c68701352476be8f7d2e8071fee7",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "log-growth",
+        "sql-server",
+        "transaction-log"
+      ]
+    },
+    {
+      "id": "OPT-26-11",
+      "title": "Deadlock Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect deadlock events from system_health",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/11-Deadlock-Collector.sql",
+      "sha256": "0468ba4db5aa39b617267b086cbcbe1f54f6c424e644dc2f8969d97e65c0b0ac",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "blocking",
+        "data-collection",
+        "deadlock",
+        "extended-events",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-12",
+      "title": "Error Log Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect SQL Server error log health metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/12-Error-Log-Collector.sql",
+      "sha256": "020ce8b3385203fcc290c7112f7bb6d74467b5eb0f6fd575469a8e7cb8b85afd",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "error-log",
+        "errors",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-13",
+      "title": "Wait Statistics Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect cumulative SQL Server wait statistics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/13-Wait-Statistics-Collector.sql",
+      "sha256": "34393476510882669e9b6c6d9ddd5921ede495bce512a2b46c23ead6f6855f7a",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "performance",
+        "sql-server",
+        "wait-statistics"
+      ]
+    },
+    {
+      "id": "OPT-26-14",
+      "title": "TempDB Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect TempDB capacity and contention metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/14-TempDB-Collector.sql",
+      "sha256": "3e83f981c31a5fca574a648692de20cd840e088f3e17f3f2c1dbc4d33ae7fe59",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "performance",
+        "sql-server",
+        "tempdb"
+      ]
+    },
+    {
+      "id": "OPT-26-15",
+      "title": "Long Running Query Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect active and resource-intensive request metrics",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/15-Long-Running-Query-Collector.sql",
+      "sha256": "3ce1b766be77095c3f22860d9ee16c702ab06c913d5b371c7125c569703032d6",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "long-running-query",
+        "performance",
+        "query-performance",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-26-16",
+      "title": "SQL Agent History Collector",
+      "category": "26-Data-Collection",
+      "description": "Collect incremental SQL Agent execution history",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/26-Data-Collection/16-SQL-Agent-History-Collector.sql",
+      "sha256": "305fed58965f7ee65191580ef306a6f64aeea0f5d784ed420c3bcba04ec90336",
+      "risk": "COLLECTOR — review load and permissions",
+      "prerequisites": "Review original SQL header, SQL version, permissions, database context and workload. Non-production validation required.",
+      "tags": [
+        "data-collection",
+        "job-history",
+        "jobs",
+        "sql-agent",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-01",
+      "title": "Create Monitoring Database",
+      "category": "30-Centralized-Monitoring",
+      "description": "Create centralized monitoring database",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/01-Create-Monitoring-Database.sql",
+      "sha256": "ea5aae8db85a27f9764ceacb6b38a1b1f9717c3bd58358e1557973cc82a50df5",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "database",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-02",
+      "title": "Create Monitoring Tables",
+      "category": "30-Centralized-Monitoring",
+      "description": "Create centralized monitoring repository tables",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/02-Create-Monitoring-Tables.sql",
+      "sha256": "5aa02200f79c3a8a2c199f34145d0d6318f72d7732fabd8dae07bb39b724e2f9",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-03",
+      "title": "Create Monitoring Indexes",
+      "category": "30-Centralized-Monitoring",
+      "description": "Create supporting monitoring repository indexes",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/03-Create-Monitoring-Indexes.sql",
+      "sha256": "47670edee6e08eb21f0290696ce2e0a6de9bd2bbf483f2fa676c74a5ad1c4c43",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-04",
+      "title": "Register SQL Instances",
+      "category": "30-Centralized-Monitoring",
+      "description": "Register monitored SQL Server instances",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/04-Register-SQL-Instances.sql",
+      "sha256": "05dccd2a23309527493c369646d6e60065dd771cb4dbe77f66190fda7f53ec32",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-05",
+      "title": "Register Collectors",
+      "category": "30-Centralized-Monitoring",
+      "description": "Register monitoring collectors and instance assignments",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/05-Register-Collectors.sql",
+      "sha256": "3e748a23fd877a98f8a0f5ffd6400a5ece172cbb7223cbe03a7bc16ffd3589fb",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-06",
+      "title": "Collection Logging",
+      "category": "30-Centralized-Monitoring",
+      "description": "Track collector execution and monitoring health",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/06-Collection-Logging.sql",
+      "sha256": "e147709a9ebcd3249f6e4b100eee45aacdbfba2302c65068ea9669e0eab7486c",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-07",
+      "title": "Collection Checkpoints",
+      "category": "30-Centralized-Monitoring",
+      "description": "Manage persistent incremental collection checkpoints",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/07-Collection-Checkpoints.sql",
+      "sha256": "f5eb09eff896bc50205750952d4c34541dd8dd512f6127f8c44ff23422c76c39",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-08",
+      "title": "Historical Metrics",
+      "category": "30-Centralized-Monitoring",
+      "description": "Central metric ingestion and historical processing",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/08-Historical-Metrics.sql",
+      "sha256": "a28daf34ca87503880065352b4d1c04e5e51832e439de47e79f09820b0767631",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-09",
+      "title": "Data Retention",
+      "category": "30-Centralized-Monitoring",
+      "description": "Controlled historical monitoring data retention",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/09-Data-Retention.sql",
+      "sha256": "98832ff60823dc1a766bbd20fb083d6692d85344cc4a6d0462af3a079e053f6c",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "capacity",
+        "centralized-monitoring",
+        "cleanup",
+        "retention",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-10",
+      "title": "Monitoring Views",
+      "category": "30-Centralized-Monitoring",
+      "description": "Centralized monitoring and reporting views",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/10-Monitoring-Views.sql",
+      "sha256": "e3e999d80c2f736216e958c5fe1cff67bb662b7e5a3b85249a833ea3d3d511f8",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-11",
+      "title": "Register Metric Definitions",
+      "category": "30-Centralized-Monitoring",
+      "description": "Register all Module 26 metric definitions",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/11-Register-Metric-Definitions.sql",
+      "sha256": "d309e23c6159f125e46ed59e95c20dcf81e254e2a300724f45990b51de7635e2",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "centralized-monitoring",
+        "sql-server"
+      ]
+    },
+    {
+      "id": "OPT-30-12",
+      "title": "Repository Security",
+      "category": "30-Centralized-Monitoring",
+      "description": "Least-privilege central repository access",
+      "source": "SQL-Server-Production-Optimization @ c887c6d5cc63949e33e2f25d45f1d1db48f74b94",
+      "path": "scripts/SQL-Server-Production-Optimization/30-Centralized-Monitoring/12-Repository-Security.sql",
+      "sha256": "5d333a807142b8bd9281c20fbc5676ff5ad4f55217ec724ec7cb2fb9ba071a93",
+      "risk": "CENTRAL DEPLOYMENT — change approval required",
+      "prerequisites": "Approved central DBA_Monitoring instance only; follow original deployment order, guards and permissions.",
+      "tags": [
+        "audit",
+        "centralized-monitoring",
+        "permissions",
+        "security",
+        "sql-server"
+      ]
+    }
+  ]
+}
