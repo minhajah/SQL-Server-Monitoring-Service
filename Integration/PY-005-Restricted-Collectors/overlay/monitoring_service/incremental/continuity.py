@@ -18,6 +18,30 @@ class ContinuityAudit:
     ingestion_allowed: bool = False
 
 
+def extract_evidence(code, rows):
+    groups = {}
+    startup = []
+    counts = []
+    for r in rows:
+        metric = r[3]
+        if metric not in REQUIRED[code] and metric not in {'WAI-010', 'WAI-006'}:
+            continue
+        if r[10] != 'SUCCESS' or not isinstance(r[8], Decimal) or r[8] < 0:
+            raise IncrementalError('Required evidence unavailable.')
+        if metric == 'WAI-010':
+            startup.append(r[8]); continue
+        if metric == 'WAI-006':
+            counts.append(r[8]); continue
+        key = (r[5], r[6].rstrip(' '))
+        groups.setdefault(key, {})[metric] = r[8]
+    if not groups or any(set(v) != REQUIRED[code] for v in groups.values()):
+        raise IncrementalError('Incomplete resource metric group.')
+    if code == 'COL-04' and len(groups) != 1:
+        raise IncrementalError('Ambiguous memory instance identity.')
+    if code == 'COL-13' and (len(startup) != 1 or len(counts) != 1 or counts[0] != len(groups)):
+        raise IncrementalError('Wait inventory or startup evidence incomplete.')
+    return groups, startup
+
 def audit_continuity(code, previous, current, *, expected_server, max_rows=20000):
     """Inspect complete metric groups and available reset signals; no epoch claims.
 
@@ -29,31 +53,8 @@ def audit_continuity(code, previous, current, *, expected_server, max_rows=20000
     a = validate_metrics(code, previous, expected_server=expected_server, max_rows=max_rows)
     b = validate_metrics(code, current, expected_server=expected_server, max_rows=max_rows)
     comparison = compare_counters(code, a, b, expected_server=expected_server, max_rows=max_rows)
-    def extract(rows):
-        groups = {}
-        startup = []
-        counts = []
-        for r in rows:
-            metric = r[3]
-            if metric not in REQUIRED[code] and metric not in {'WAI-010', 'WAI-006'}:
-                continue
-            if r[10] != 'SUCCESS' or not isinstance(r[8], Decimal) or r[8] < 0:
-                raise IncrementalError('Required evidence unavailable.')
-            if metric == 'WAI-010':
-                startup.append(r[8]); continue
-            if metric == 'WAI-006':
-                counts.append(r[8]); continue
-            key = (r[5], r[6].rstrip(' '))
-            groups.setdefault(key, {})[metric] = r[8]
-        if not groups or any(set(v) != REQUIRED[code] for v in groups.values()):
-            raise IncrementalError('Incomplete resource metric group.')
-        if code == 'COL-04' and len(groups) != 1:
-            raise IncrementalError('Ambiguous memory instance identity.')
-        if code == 'COL-13' and (len(startup) != 1 or len(counts) != 1 or counts[0] != len(groups)):
-            raise IncrementalError('Wait inventory or startup evidence incomplete.')
-        return groups, startup
-    old, old_start = extract(a)
-    new, new_start = extract(b)
+    old, old_start = extract_evidence(code, a)
+    new, new_start = extract_evidence(code, b)
     reasons = []
     if comparison.decreased: reasons.append('COUNTER_DECREASE')
     if comparison.added or comparison.missing: reasons.append('RESOURCE_SET_CHANGED')
