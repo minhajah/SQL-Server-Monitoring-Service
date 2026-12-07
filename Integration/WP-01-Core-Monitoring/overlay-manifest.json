@@ -1,0 +1,24 @@
+{
+  "PY-004-Controlled-Runtime": {
+    "monitoring_service/integration/__init__.py": "8dab9b74bec7d1937d323bbcf6a95c5a85c9495df3a6bd52443e7cfc48a451ed",
+    "monitoring_service/integration/connections.py": "b57304f5f3bbbc20536ec639e548938dd4b9b3df5b56d284b7d291e6674eb776",
+    "tests/test_pilot_connections.py": "b88934d5674cb29971d7fefcc9fe21dd56ec0ca08213cdd121f7167110fdfe1d"
+  },
+  "PY-007-Persistent-Recovery": {
+    "monitoring_service/integration/journal.py": "b43fb459e60b34be0eb40bc3275029765e0a201cfa53eba8161bb1eb1a8b0541",
+    "monitoring_service/scheduler/engine.py": "a6f60d77c4b80f726c7b1772aa6aa0e07428950764e9a07c2b9e210b012ee523",
+    "monitoring_service/scheduler/polling.py": "db4f6784ca2223f90c395c67b1e084fdd62bb24f9bf9999b8e72aa4a7cb9f172",
+    "tests/test_persistent_recovery.py": "705ae02e34695265eba2917be0e00ed1a59694573891e7cb261485d8be8680e5"
+  },
+  "PY-005-Restricted-Collectors": {
+    "monitoring_service/incremental/preview.py": "728182fddcd38644727f69bc4f40a850ec967d48bf4be7162a8ee45870537d39",
+    "tests/test_counter_preview.py": "3e0fa85bde4e31097238220880698c136ef4d93fafa15437959f97f471073554"
+  },
+  "WP-01-Core-Monitoring": {
+    "monitoring_service/integration/bound_journal.py": "fcf68f5c535489c7e3bbce960129147c7fa38fed2f2c6714a3f02f1123024982",
+    "monitoring_service/integration/pilot.py": "435a522fbd928b05022dc96ae3330647b201333e34fe3a25dca2a8f94e0a59f0",
+    "monitoring_service/scheduler/engine.py": "e25a92022f2f19317b14cd5d2b1c6ab646d1a30d8cecfa3d331c3da667af0d51",
+    "monitoring_service/scheduler/polling.py": "7ffa1a9e04454eac926673398ce7bfca201826d8b18b71dee119790b22b61ba7",
+    "tests/test_core_integration.py": "777345e1b0602dff490e7a938bdcc37ad532bccd5f0700e07f3c2769be3d520e"
+  }
+}
