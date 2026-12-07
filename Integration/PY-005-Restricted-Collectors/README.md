@@ -19,3 +19,11 @@ For events, validate repository rowversion and successful-run identity, commit i
 
 ## Tests
 From the temporary assembled application: `python -m unittest discover -s tests -q`. Tested Python 3.13.5 Linux: 254 runtime tests passed (244 existing + 10 new). Module 20 and 21 independent suites not rerun. Windows and live SQL execution untested.
+
+## Increment 2 – stricter counter evidence audit
+
+`monitoring_service.incremental.continuity.audit_continuity` accepts two validated batches for one registered server. It checks complete per-resource counter metric groups, storage sample-clock and file-type changes, wait inventory count and startup tick, and observed counter decreases and resource changes. Returns `DISCONTINUITY_SUSPECTED` or `CONTINUITY_UNPROVEN`; `ingestion_allowed` is always false. Invalid or incomplete evidence raises an exception. No SQL, schema, scheduler allowlist or production configuration changes.
+
+Memory reset generation, durable file identity, and independent wait-reset evidence remain unavailable in the existing export. Even a monotonic sample clock or startup tick cannot prove continuity. This audit is deliberately not a production delta pipeline. The next steps are source generation evidence/explicit gap policy, durable baseline persistence with atomic ingestion, and live SQL tests. All six holds remain.
+
+Validation: assembled from main (5) with the core integration upload and updated manifest; 276 runtime unittest tests passed on Linux (7 added). No live SQL or Windows tests.
