@@ -11,7 +11,9 @@
     "tests/test_persistent_recovery.py": "705ae02e34695265eba2917be0e00ed1a59694573891e7cb261485d8be8680e5"
   },
   "PY-005-Restricted-Collectors": {
+    "monitoring_service/incremental/continuity.py": "83e86bce285588a7552b24b330ebbbcd208f1196a61fa43f81d48bbc800094b0",
     "monitoring_service/incremental/preview.py": "728182fddcd38644727f69bc4f40a850ec967d48bf4be7162a8ee45870537d39",
+    "tests/test_counter_continuity.py": "2378ddd11993491b0f774e08fe37c00ec766b495f0018158bf89099efb786e8a",
     "tests/test_counter_preview.py": "3e0fa85bde4e31097238220880698c136ef4d93fafa15437959f97f471073554"
   },
   "WP-01-Core-Monitoring": {
