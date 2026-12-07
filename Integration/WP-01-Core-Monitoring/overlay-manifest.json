@@ -18,7 +18,9 @@
     "tests/test_counter_continuity.py": "2378ddd11993491b0f774e08fe37c00ec766b495f0018158bf89099efb786e8a",
     "tests/test_counter_preview.py": "3e0fa85bde4e31097238220880698c136ef4d93fafa15437959f97f471073554",
     "monitoring_service/incremental/generation.py": "17254ce016bba0da3b4a03249788994f53034a84030a36a8c59fd2c795129498",
-    "tests/test_counter_generation.py": "59dc06f2c48a453cee306dc3d555cd139e222836950c6ec42257ce99b483e0a9"
+    "tests/test_counter_generation.py": "59dc06f2c48a453cee306dc3d555cd139e222836950c6ec42257ce99b483e0a9",
+    "monitoring_service/incremental/deadlocks.py": "ae2c7dce92c5bfac4cccfc885c6071dedf428f7b179354536d89857ead8f69d0",
+    "tests/test_deadlock_checkpoint.py": "1d8f2a7347c98d80bc123a3e9fe159e2690ddfc5f3811bd4137ac2f343658a7b"
   },
   "WP-01-Core-Monitoring": {
     "monitoring_service/integration/bound_journal.py": "fcf68f5c535489c7e3bbce960129147c7fa38fed2f2c6714a3f02f1123024982",
