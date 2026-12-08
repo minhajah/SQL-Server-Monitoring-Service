@@ -225,3 +225,58 @@ class SourceExecutionTests(unittest.TestCase):
             self.assertEqual(execute_event_diagnostic('COL-11',self.xe_source,self.target,authorized_uat=True,_driver=self.driver),'observation')
             self.cursor.execute.assert_called_with('-- XE fixture')
             read.assert_called_once()
+
+
+class AgentEvidenceStoreTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name)/'agent.db'
+        self.store = AgentEvidenceStore(self.path,'deployment-A')
+        self.store.initialize(authorized=True)
+        self.a = HistoryRow(10,'a'*64,1)
+        self.b = HistoryRow(12,'b'*64,0)
+        self.store.enroll(1,self.a,expected_server='SQL',authorized=True)
+        self.page = HistoryPage('SQL',self.a,12,12,(self.b,),True)
+    def test_reopen_and_replay(self):
+        self.store.observe(1,self.page,expected_server='SQL')
+        reopened = AgentEvidenceStore(self.path,'deployment-A')
+        self.assertEqual(reopened.anchor(1,expected_server='sql'),self.b)
+        self.assertEqual(reopened.observe(1,self.page,expected_server='SQL').status,'ANCHOR_OR_COLLECTION_UNVERIFIED')
+    def test_incomplete(self):
+        self.store.observe(1,replace(self.page,complete=False),expected_server='SQL')
+        self.assertEqual(self.store.anchor(1,expected_server='SQL'),self.a)
+    def test_wrong_deployment(self):
+        with self.assertRaises(IncrementalError): AgentEvidenceStore(self.path,'other').anchor(1,expected_server='SQL')
+    def test_wrong_server(self):
+        with self.assertRaises(IncrementalError): self.store.observe(1,self.page,expected_server='OTHER')
+    def test_reset_denied(self):
+        with self.assertRaises(IncrementalError): self.store.enroll(1,self.b,expected_server='SQL',authorized=True)
+    def test_transaction_rollback(self):
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("CREATE TRIGGER reject_update BEFORE UPDATE ON source BEGIN SELECT RAISE(ABORT,'test'); END")
+        with self.assertRaises(IncrementalError): self.store.observe(1,self.page,expected_server='SQL')
+        self.assertEqual(self.store.anchor(1,expected_server='SQL'),self.a)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM evidence').fetchone()[0],0)
+    def test_no_central_permission(self):
+        result = self.store.observe(1,self.page,expected_server='SQL')
+        self.assertFalse(result.ingestion_allowed)
+        self.assertFalse(result.coverage_verified)
+    def test_missing_store_not_created(self):
+        path = self.path.with_name('missing.db')
+        with self.assertRaises(IncrementalError): AgentEvidenceStore(path,'deployment-A').anchor(1,expected_server='SQL')
+        self.assertFalse(path.exists())
+
+    def test_result_sets(self):
+        sets = ((('ServerName','HighestBefore'), (('SQL',12),)),
+                (('Position','Fingerprint','RunStatus'), ((10,'a'*64,1),(12,'b'*64,0))),
+                (('HighestAfter',), ((12,),)))
+        with self.assertRaises(IncrementalError): self.store.observe_result_sets(1,sets[:2],expected_server='SQL')
+        self.assertEqual(self.store.anchor(1,expected_server='SQL'),self.a)
+        self.store.observe_result_sets(1,sets,expected_server='SQL')
+        self.assertEqual(self.store.anchor(1,expected_server='SQL'),self.b)
