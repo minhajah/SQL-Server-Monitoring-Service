@@ -14,3 +14,42 @@ Implemented: read-only checkpoint inspection through the existing authorized Rep
 Module 10 is a partial implementation, not a completed incremental execution engine. Module 21 script library remains on roadmap. No SQL files or previous modules changed.
 
 Tests: python -m unittest discover -s tests -v (from cumulative overlay).
+
+## WP-01 central checkpoint reconciliation update
+
+`read_checkpoint(repository, instance_id, collector_id, code, expected_server=...)`
+now requires the approved source identity as a keyword argument. It uses the
+existing authorized, dedicated repository connection, verifies the collector
+assignment and registered SQL Server name, and validates the returned checkpoint
+ID, status, rowversion and last collection run reference. A positive run
+reference is only metadata validation, not proof of the run's success. No active
+reservation is permitted. Any inspection failure invalidates the session; discard
+it. The read is not an atomic snapshot of the source and central repository.
+
+`compare_agent_checkpoint(checkpoint, local_position, instance_id=...,
+expected_server=...)` in `monitoring_service.incremental.state` compares an
+identity-bound central checkpoint with a locally observed position. The caller
+must obtain the local position from the corresponding authorized local evidence
+store. It returns CENTRAL_NOT_INITIALIZED, CENTRAL_RESET, LOCAL_AHEAD,
+CENTRAL_AHEAD, or POSITION_MATCH_CONTINUITY_UNPROVEN. The comparison never permits
+ingestion. No reset, checkpoint save, event write, scheduler activation or SQL
+schema change is introduced. Equal numeric history IDs are insufficient to prove
+identical history across restore, purge or reseed.
+
+Central atomic ingestion remains blocked. The local diagnostic Agent page retains
+position, fingerprint and status for all history rows, including step rows. The
+registered JH-005 through JH-009 event metrics require execution-level identity,
+status, duration and local start/finish timestamps. Do not invent missing fields,
+convert step rows into completed job executions, assume generation from an ID, or
+advance the central checkpoint on incomplete evidence. The existing
+usp_CollectionCheckpointSave requires validated metric ingestion within a
+committable transaction; the existing Python repository and metric validator
+also reject deferred event collectors. A complete event source-to-metric contract,
+source-generation policy, transaction integration and live SQL acceptance are
+needed before enabling writes. Preserve all six scheduler restrictions.
+
+Offline validation: assembled the checksum-verified application from main (7)
+plus the latest durable event evidence package and this update; Python 3.13.5,
+359 runtime tests passed (six additional), application version 0.19.0, monitoring
+false, zero live database connections. No SQL text or event_pages.py changed.
+Windows/ODBC, repository permissions and live SQL behavior remain unverified.
