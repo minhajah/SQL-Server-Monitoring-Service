@@ -94,3 +94,122 @@ def assess_log_overlap(previous, current, *, expected_server):
     if current.rows[:len(previous.rows)]!=previous.rows:
         return PageResult('LOG_PREFIX_CHANGED')
     return PageResult('DIAGNOSTIC_LOG_SUFFIX',rows=current.rows[len(previous.rows):])
+
+
+def _checked_sets(result_sets, expected_columns, limits):
+    """Validate fully consumed result sets from the approved sidecar only.
+
+    Each result set is a (column_names, rows) tuple, in SQL order. A caller
+    must discard the entire response if execute/fetch/nextset raises, or if
+    result consumption is interrupted. This function never executes SQL.
+    """
+    if not isinstance(result_sets, tuple) or len(result_sets) != len(expected_columns):
+        raise IncrementalError('Missing or extra result sets.')
+    output = []
+    for result, columns, limit in zip(result_sets, expected_columns, limits):
+        if not isinstance(result, tuple) or len(result) != 2:
+            raise IncrementalError('Invalid result set.')
+        names, rows = result
+        if names != columns or not isinstance(rows, tuple) or len(rows) > limit:
+            raise IncrementalError('Unexpected result schema or row limit.')
+        if any(not isinstance(row, tuple) or len(row) != len(columns) for row in rows):
+            raise IncrementalError('Invalid result row.')
+        output.append(rows)
+    if len(output[0]) != 1 or len(output[-1]) != 1:
+        raise IncrementalError('Missing or duplicate evidence header/trailer.')
+    return output
+
+
+def assess_agent_result_sets(result_sets, previous, *, expected_server):
+    """Translate the exact Agent-History-Page-Evidence.sql result contract.
+
+    All result sets must have been successfully consumed. No cursor writes,
+    automatic checkpoint advance, source access or ingestion is performed.
+    """
+    header, data, trailer = _checked_sets(result_sets, (
+        ('ServerName', 'HighestBefore'), ('Position', 'Fingerprint', 'RunStatus'),
+        ('HighestAfter',)), (1, MAX_PAGE + 2, 1))
+    if not data:
+        raise IncrementalError('Missing retained history anchor.')
+    rows = tuple(HistoryRow(*row) for row in data)
+    if any(not _row(row) for row in rows):
+        raise IncrementalError('Invalid history evidence row.')
+    server, highest_before = header[0]
+    highest_after, = trailer[0]
+    page = HistoryPage(server, rows[0], highest_before, highest_after, rows[1:], True)
+    return assess_history_page(page, previous, expected_server=expected_server)
+
+
+def deadlock_result_sets(result_sets, *, expected_server):
+    """Translate the exact-file XE sidecar; reject incomplete or mixed files.
+
+    A valid observation is only evidence for the diagnostic DeadlockStore.
+    It cannot establish full XE history coverage or authorize ingestion.
+    """
+    from .deadlocks import FileObservation, EventRow, MAX_ROWS, _buffers
+    header, data, trailer = _checked_sets(result_sets, (
+        ('ServerName', 'FileName', 'StartupLocal'),
+        ('FileName', 'FileOffset', 'EventName', 'EventDigest'),
+        ('SourceUnchanged',)), (1, MAX_ROWS, 1))
+    server, filename, startup = header[0]
+    if (not isinstance(expected_server, str) or not expected_server.strip()
+            or not isinstance(server, str) or server.casefold() != expected_server.casefold()):
+        raise IncrementalError('Unexpected XE server.')
+    flag, = trailer[0]
+    if type(flag) is not int or flag != 1:
+        raise IncrementalError('XE source changed or stability unverified.')
+    if any(row[0] != filename for row in data):
+        raise IncrementalError('Unexpected XE filename.')
+    observation = FileObservation(server, filename, startup,
+                                  tuple(EventRow(*row[1:]) for row in data), True)
+    _buffers(observation)  # reuse the diagnostic store validation contract
+    return observation
+
+
+def _consume_event_cursor(cursor, schemas, limits):
+    """Consume an already-executed diagnostic cursor; never execute SQL.
+
+    Reject partial results, unexpected sets and overflow. Caller owns the
+    connection, authorization, command timeout and disposal on failure.
+    """
+    results = []
+    try:
+        for index, (schema, limit) in enumerate(zip(schemas, limits)):
+            description = cursor.description
+            if description is None or tuple(c[0] for c in description) != schema:
+                raise IncrementalError('Unexpected cursor schema.')
+            rows = []
+            while True:
+                batch = cursor.fetchmany(min(128, limit + 1 - len(rows)))
+                if not batch:
+                    break
+                if len(batch) > limit - len(rows):
+                    raise IncrementalError('Cursor row limit exceeded.')
+                rows.extend(tuple(row) for row in batch)
+            results.append((schema, tuple(rows)))
+            more = cursor.nextset()
+            if bool(more) != (index < len(schemas) - 1):
+                raise IncrementalError('Missing or extra cursor result sets.')
+    except IncrementalError:
+        raise
+    except Exception:
+        raise IncrementalError('Diagnostic cursor consumption failed.') from None
+    return tuple(results)
+
+
+def assess_agent_cursor(cursor, previous, *, expected_server):
+    """Read the already-executed Agent sidecar, returning diagnostic evidence."""
+    sets = _consume_event_cursor(cursor, (
+        ('ServerName', 'HighestBefore'), ('Position', 'Fingerprint', 'RunStatus'),
+        ('HighestAfter',)), (1, MAX_PAGE + 2, 1))
+    return assess_agent_result_sets(sets, previous, expected_server=expected_server)
+
+
+def assess_deadlock_cursor(cursor, *, expected_server):
+    """Read the already-executed exact-file XE sidecar, without persistence."""
+    from .deadlocks import MAX_ROWS
+    sets = _consume_event_cursor(cursor, (
+        ('ServerName', 'FileName', 'StartupLocal'),
+        ('FileName', 'FileOffset', 'EventName', 'EventDigest'),
+        ('SourceUnchanged',)), (1, MAX_ROWS, 1))
+    return deadlock_result_sets(sets, expected_server=expected_server)
