@@ -27,16 +27,26 @@ class Checkpoint:
     text: str | None
     date: datetime | None
     rowversion: bytes | None
+    server: str | None = None
+    last_run_id: int | None = None
 
 
-def read_checkpoint(repository, instance_id, collector_id, code):
+def read_checkpoint(repository, instance_id, collector_id, code, *, expected_server):
     """Use existing authorized repository session and verify registered assignment."""
     if not isinstance(repository, Repository) or code not in KEYS or not all(_integer(v,2**31-1,1) for v in (instance_id,collector_id)):
         raise IncrementalError('Invalid checkpoint request.')
+    if (not isinstance(expected_server,str) or not expected_server.strip()
+        or expected_server.upper().startswith('REPLACE_') or '\x00' in expected_server
+        or len(expected_server.encode('utf-16-le')) > 256):
+        raise IncrementalError('Approved checkpoint source identity required.')
+    if repository._active is not None:
+        raise IncrementalError('Use a dedicated repository session without an active run.')
     c = repository._cursor()
     try:
-        c.execute('SELECT CollectorCode FROM dbo.vw_CollectionSchedule WHERE InstanceID=? AND CollectorID=?;',instance_id,collector_id)
-        if _one(c).get('CollectorCode') != code:
+        c.execute('SELECT S.CollectorCode, I.ServerName FROM dbo.vw_CollectionSchedule S JOIN dbo.MonitoredInstances I ON I.InstanceID=S.InstanceID WHERE S.InstanceID=? AND S.CollectorID=?;',instance_id,collector_id)
+        assignment = _one(c)
+        if (assignment.get('CollectorCode') != code or not isinstance(assignment.get('ServerName'),str)
+            or assignment['ServerName'].casefold() != expected_server.casefold()):
             raise IncrementalError('Checkpoint assignment mismatch.')
         c.execute('EXEC dbo.usp_CollectionCheckpointGet @InstanceID=?, @CollectorID=?, @CheckpointKey=?;',instance_id,collector_id,KEYS[code])
         r = _one(c)
@@ -49,15 +59,53 @@ def read_checkpoint(repository, instance_id, collector_id, code):
         if bool(exists) != (status!='NOT INITIALIZED') or (exists and (not isinstance(version,bytes) or len(version)!=8)) or (not exists and version is not None):
             raise IncrementalError('Invalid checkpoint version.')
         if numeric is not None and not _integer(numeric): raise IncrementalError('Invalid checkpoint number.')
-        if text is not None and (not isinstance(text,str) or len(text.encode('utf-16-le'))>8000): raise IncrementalError('Invalid checkpoint text.')
+        if text is not None and (not isinstance(text,str) or '\x00' in text or len(text.encode('utf-16-le'))>8000): raise IncrementalError('Invalid checkpoint text.')
         if date is not None and not isinstance(date,datetime): raise IncrementalError('Invalid checkpoint date.')
         if (status=='AVAILABLE') != any(v is not None for v in (numeric,text,date)):
             raise IncrementalError('Inconsistent checkpoint state.')
-        return Checkpoint(instance_id,collector_id,code,status,numeric,text,date,version)
+        checkpoint_id, last_run = r['CheckpointID'], r['LastCollectionRunID']
+        if (exists and not _integer(checkpoint_id,minimum=1)) or (not exists and checkpoint_id is not None):
+            raise IncrementalError('Invalid checkpoint identity.')
+        if (status=='AVAILABLE' and not _integer(last_run,minimum=1)) or (status!='AVAILABLE' and last_run is not None):
+            raise IncrementalError('Invalid checkpoint run reference.')
+        return Checkpoint(instance_id,collector_id,code,status,numeric,text,date,version,assignment['ServerName'],last_run)
     except Exception:
+        repository._broken=True
         raise IncrementalError('Checkpoint inspection failed; discard repository session.') from None
     finally:
         repository._close(c)
+
+
+@dataclass(frozen=True)
+class AgentCheckpointComparison:
+    status: str
+    central_position: int | None
+    local_position: int
+    ingestion_allowed: bool = False
+
+
+def compare_agent_checkpoint(checkpoint, local_position, *, instance_id, expected_server):
+    """Compare positions from an identity-bound read and local evidence only.
+
+    Equal positions do not prove identical events or source generation. Never
+    use this result to reset, advance, ingest, or authorize a collector.
+    """
+    if (not isinstance(checkpoint,Checkpoint) or checkpoint.code!='COL-16'
+        or not _integer(instance_id,2**31-1,1) or checkpoint.instance_id != instance_id
+        or not isinstance(expected_server,str) or not expected_server.strip()
+        or not isinstance(checkpoint.server,str) or checkpoint.server.casefold()!=expected_server.casefold()
+        or not _integer(local_position,2**31-1,1)):
+        raise IncrementalError('Invalid Agent checkpoint comparison identity or position.')
+    if checkpoint.status in ('NOT INITIALIZED','RESET'):
+        if checkpoint.numeric is not None:
+            raise IncrementalError('Inconsistent Agent checkpoint state.')
+        return AgentCheckpointComparison('CENTRAL_'+checkpoint.status.replace(' ','_'),None,local_position)
+    if checkpoint.status!='AVAILABLE' or not _integer(checkpoint.numeric,2**31-1,1):
+        raise IncrementalError('Central Agent numeric position unavailable.')
+    central=checkpoint.numeric
+    status=('LOCAL_AHEAD' if local_position>central else 'CENTRAL_AHEAD' if local_position<central
+            else 'POSITION_MATCH_CONTINUITY_UNPROVEN')
+    return AgentCheckpointComparison(status,central,local_position)
 
 
 def propose_history_position(checkpoint, proposed, highest, *, complete=False, continuity_verified=False):
