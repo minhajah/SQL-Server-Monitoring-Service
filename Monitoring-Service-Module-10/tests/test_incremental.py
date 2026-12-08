@@ -29,18 +29,55 @@ class IncrementalTests(unittest.TestCase):
         from monitoring_service.scheduler.engine import ELIGIBLE
         self.assertFalse(ELIGIBLE & (COUNTER_CODES | set(KEYS)))
     def test_read(self):
-        repo=Mock(spec=Repository); c=repo._cursor.return_value
-        row=dict(InstanceID=1,CollectorID=16,CheckpointKey=KEYS['COL-16'],CheckpointStatus='AVAILABLE',CheckpointExists=True,CheckpointRowVersion=b'12345678',NumericCheckpoint=10,TextCheckpoint=None,DateCheckpointUTC=None)
-        with patch('monitoring_service.incremental.state._one',side_effect=[{'CollectorCode':'COL-16'},row]):
-            self.assertEqual(read_checkpoint(repo,1,16,'COL-16'),self.checkpoint())
+        repo=Mock(spec=Repository); repo._active=None; c=repo._cursor.return_value
+        row=dict(InstanceID=1,CollectorID=16,CheckpointKey=KEYS['COL-16'],CheckpointStatus='AVAILABLE',CheckpointExists=True,CheckpointRowVersion=b'12345678',NumericCheckpoint=10,TextCheckpoint=None,DateCheckpointUTC=None,CheckpointID=5,LastCollectionRunID=123)
+        with patch('monitoring_service.incremental.state._one',side_effect=[{'CollectorCode':'COL-16','ServerName':'REMOTE'},row]):
+            self.assertEqual(read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE'),self.checkpoint(server='REMOTE',last_run_id=123))
         self.assertEqual(c.execute.call_count,2);repo._close.assert_called_once_with(c)
     def test_assignment_mismatch(self):
-        repo=Mock(spec=Repository)
+        repo=Mock(spec=Repository); repo._active=None
         with patch('monitoring_service.incremental.state._one',return_value={'CollectorCode':'COL-11'}):
-            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16')
+            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE')
         self.assertEqual(repo._cursor.return_value.execute.call_count,1)
     def test_missing_version(self):
-        repo=Mock(spec=Repository)
-        row=dict(InstanceID=1,CollectorID=16,CheckpointKey=KEYS['COL-16'],CheckpointStatus='AVAILABLE',CheckpointExists=True,CheckpointRowVersion=None,NumericCheckpoint=10,TextCheckpoint=None,DateCheckpointUTC=None)
-        with patch('monitoring_service.incremental.state._one',side_effect=[{'CollectorCode':'COL-16'},row]):
-            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16')
+        repo=Mock(spec=Repository); repo._active=None
+        row=dict(InstanceID=1,CollectorID=16,CheckpointKey=KEYS['COL-16'],CheckpointStatus='AVAILABLE',CheckpointExists=True,CheckpointRowVersion=None,NumericCheckpoint=10,TextCheckpoint=None,DateCheckpointUTC=None,CheckpointID=5,LastCollectionRunID=123)
+        with patch('monitoring_service.incremental.state._one',side_effect=[{'CollectorCode':'COL-16','ServerName':'REMOTE'},row]):
+            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE')
+
+    def test_source_identity_mismatch(self):
+        repo=Mock(spec=Repository); repo._active=None
+        with patch('monitoring_service.incremental.state._one',return_value={'CollectorCode':'COL-16','ServerName':'OTHER'}):
+            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE')
+        self.assertEqual(repo._cursor.return_value.execute.call_count,1)
+        self.assertTrue(repo._broken)
+
+    def test_active_repository_rejected(self):
+        repo=Mock(spec=Repository); repo._active=object()
+        with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE')
+        repo._cursor.assert_not_called()
+
+    def test_invalid_run_reference(self):
+        repo=Mock(spec=Repository); repo._active=None
+        row=dict(InstanceID=1,CollectorID=16,CheckpointKey=KEYS['COL-16'],CheckpointStatus='AVAILABLE',CheckpointExists=True,CheckpointRowVersion=b'12345678',NumericCheckpoint=10,TextCheckpoint=None,DateCheckpointUTC=None,CheckpointID=5,LastCollectionRunID=None)
+        with patch('monitoring_service.incremental.state._one',side_effect=[{'CollectorCode':'COL-16','ServerName':'REMOTE'},row]):
+            with self.assertRaises(IncrementalError): read_checkpoint(repo,1,16,'COL-16',expected_server='REMOTE')
+        self.assertTrue(repo._broken)
+
+    def test_position_comparison_never_authorizes(self):
+        cp=self.checkpoint(server='REMOTE',last_run_id=123)
+        for n,status in ((9,'CENTRAL_AHEAD'),(10,'POSITION_MATCH_CONTINUITY_UNPROVEN'),(11,'LOCAL_AHEAD')):
+            result=compare_agent_checkpoint(cp,n,instance_id=1,expected_server='remote')
+            self.assertEqual(result.status,status)
+            self.assertFalse(result.ingestion_allowed)
+
+    def test_reset_and_uninitialized_comparison(self):
+        for status in ('RESET','NOT INITIALIZED'):
+            result=compare_agent_checkpoint(self.checkpoint(server='REMOTE',status=status,numeric=None),10,instance_id=1,expected_server='REMOTE')
+            self.assertFalse(result.ingestion_allowed)
+            self.assertIsNone(result.central_position)
+
+    def test_comparison_identity_mismatch(self):
+        cp=self.checkpoint(server='REMOTE')
+        for instance,server,position in ((2,'REMOTE',10),(1,'OTHER',10),(1,'REMOTE',True),(1,'REMOTE',0)):
+            with self.assertRaises(IncrementalError): compare_agent_checkpoint(cp,position,instance_id=instance,expected_server=server)
