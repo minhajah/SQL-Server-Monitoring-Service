@@ -213,3 +213,84 @@ def assess_deadlock_cursor(cursor, *, expected_server):
         ('FileName', 'FileOffset', 'EventName', 'EventDigest'),
         ('SourceUnchanged',)), (1, MAX_ROWS, 1))
     return deadlock_result_sets(sets, expected_server=expected_server)
+
+
+# The diagnostic sidecars are deliberately separate from the production allowlist.
+_SOURCE_HASHES = {
+    'COL-11': '94fa606dda3d85d5b2d7d1121e106494b8baa7731a55165038a730b8abfc5548',
+    'COL-16': '055274d2cee18ffbc19f8b4e1e00daa903b567389e34741a273d7c5f352a2635',
+}
+
+
+def execute_event_diagnostic(code, source_bytes, target, *, authorized_uat=False,
+                             previous=None, driver_name='ODBC Driver 18 for SQL Server',
+                             login_timeout=10, command_timeout=30, _driver=None):
+    """Explicit, single-use UAT diagnostic; never called by the scheduler.
+
+    Caller must verify the target is nonproduction and use a fresh process
+    before any ODBC connection. Authorization is an operator assertion, not
+    environment discovery. No checkpoint or repository writes are performed.
+    """
+    import hashlib
+    import importlib
+    from ..integration.connections import ApprovedTarget
+    from ..scheduler.engine import _endpoint
+    if (authorized_uat is not True or not isinstance(target, ApprovedTarget)
+            or type(target.instance_id) is not int or not 1 <= target.instance_id <= 2147483647
+            or not _endpoint(target.server, True) or not _endpoint(target.endpoint)):
+        raise IncrementalError('Explicit approved UAT target required.')
+    if (not isinstance(code, str) or code not in _SOURCE_HASHES
+            or not isinstance(source_bytes, bytes) or len(source_bytes) > 16384
+            or hashlib.sha256(source_bytes).hexdigest() != _SOURCE_HASHES[code]):
+        raise IncrementalError('Unapproved diagnostic source.')
+    if (driver_name not in ('ODBC Driver 17 for SQL Server', 'ODBC Driver 18 for SQL Server')
+            or type(login_timeout) is not int or not 1 <= login_timeout <= 30
+            or type(command_timeout) is not int or not 1 <= command_timeout <= 60):
+        raise IncrementalError('Invalid diagnostic connection policy.')
+    sql = source_bytes.decode('utf-8')
+    if code == 'COL-16':
+        if not _row(previous):
+            raise IncrementalError('Retained Agent anchor required.')
+        marker = 'DECLARE @Anchor int = NULL;'
+        if sql.count(marker) != 1:
+            raise IncrementalError('Invalid anchor marker.')
+        sql = sql.replace(marker, 'DECLARE @Anchor int = ?;', 1)
+    elif previous is not None:
+        raise IncrementalError('Unexpected Agent anchor for XE diagnostic.')
+    connection = cursor = None
+    try:
+        driver = _driver if _driver is not None else importlib.import_module('pyodbc')
+        if driver_name not in driver.drivers():
+            raise IncrementalError('Approved ODBC driver unavailable.')
+        driver.pooling = False
+        connection = driver.connect('DRIVER={' + driver_name + '};SERVER=' + target.endpoint
+            + ';DATABASE=master;Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=no;APP=SQL-Server-Monitoring-Diagnostic',
+            timeout=login_timeout, autocommit=True)
+        connection.timeout = command_timeout
+        cursor = connection.cursor()
+        cursor.execute("SELECT CONVERT(nvarchar(128),SERVERPROPERTY('ServerName')), DB_NAME(), TRY_CONVERT(int,SERVERPROPERTY('ProductMajorVersion')), TRY_CONVERT(int,SERVERPROPERTY('EngineEdition'));")
+        row = cursor.fetchone()
+        if (row is None or len(row) != 4 or not isinstance(row[0], str)
+                or row[0].casefold() != target.server.casefold() or row[1] != 'master'
+                or type(row[2]) is not int or row[2] not in (13,14,15,16)
+                or row[3] not in (2,3,4) or cursor.fetchone() is not None or cursor.nextset()):
+            raise IncrementalError('Diagnostic source identity or platform mismatch.')
+        if code == 'COL-16':
+            cursor.execute(sql, previous.position)
+            return assess_agent_cursor(cursor, previous, expected_server=target.server)
+        cursor.execute(sql)
+        return assess_deadlock_cursor(cursor, expected_server=target.server)
+    except IncrementalError:
+        raise
+    except Exception:
+        raise IncrementalError('Diagnostic execution failed; inspect locally.') from None
+    finally:
+        failed = False
+        for resource in (cursor, connection):
+            if resource is not None:
+                try:
+                    resource.close()
+                except Exception:
+                    failed = True
+        if failed:
+            raise IncrementalError('Diagnostic cleanup failed; stop this process.') from None
