@@ -120,7 +120,7 @@ def _checked_sets(result_sets, expected_columns, limits):
     return output
 
 
-def assess_agent_result_sets(result_sets, previous, *, expected_server):
+def _agent_page(result_sets):
     """Translate the exact Agent-History-Page-Evidence.sql result contract.
 
     All result sets must have been successfully consumed. No cursor writes,
@@ -137,7 +137,11 @@ def assess_agent_result_sets(result_sets, previous, *, expected_server):
     server, highest_before = header[0]
     highest_after, = trailer[0]
     page = HistoryPage(server, rows[0], highest_before, highest_after, rows[1:], True)
-    return assess_history_page(page, previous, expected_server=expected_server)
+    return page
+
+
+def assess_agent_result_sets(result_sets, previous, *, expected_server):
+    return assess_history_page(_agent_page(result_sets), previous, expected_server=expected_server)
 
 
 def deadlock_result_sets(result_sets, *, expected_server):
@@ -294,3 +298,103 @@ def execute_event_diagnostic(code, source_bytes, target, *, authorized_uat=False
                     failed = True
         if failed:
             raise IncrementalError('Diagnostic cleanup failed; stop this process.') from None
+
+
+class AgentEvidenceStore:
+    """Durable local diagnostic evidence, NOT the central collection checkpoint.
+
+    Explicit retained-anchor enrollment; compare-and-swap on every page.
+    A changed/purged anchor blocks progress. No automatic re-enrollment.
+    Use an ACL-protected local directory, not a network share. Never commit DB.
+    """
+    def __init__(self, path, deployment):
+        from pathlib import Path
+        from .deadlocks import _text
+        self.path = Path(path).absolute()
+        self.deployment = _text(deployment, 128)
+
+    def initialize(self, *, authorized=False):
+        import sqlite3
+        from contextlib import closing
+        if authorized is not True or not self.path.parent.is_dir():
+            raise IncrementalError('Explicit local store authorization required.')
+        try:
+            with self.path.open('xb'):
+                pass
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute('BEGIN IMMEDIATE')
+                db.execute('CREATE TABLE metadata (version INTEGER, deployment TEXT)')
+                db.execute('INSERT INTO metadata VALUES (1,?)', (self.deployment,))
+                db.execute('CREATE TABLE source (instance_id INTEGER PRIMARY KEY, server TEXT NOT NULL, position INTEGER NOT NULL, fingerprint TEXT NOT NULL, status INTEGER NOT NULL)')
+                db.execute('CREATE TABLE evidence (instance_id INTEGER NOT NULL, position INTEGER NOT NULL, fingerprint TEXT NOT NULL, status INTEGER NOT NULL, PRIMARY KEY(instance_id,position))')
+        except (OSError, sqlite3.Error):
+            raise IncrementalError('Agent store initialization failed; inspect local file before retry.') from None
+
+    def _transaction(self):
+        from contextlib import contextmanager, closing
+        import sqlite3
+        @contextmanager
+        def transaction():
+            try:
+                if self.path.is_symlink():
+                    raise IncrementalError('Redirected Agent store.')
+                with closing(sqlite3.connect(self.path.as_uri()+'?mode=rw', uri=True, timeout=5)) as db, db:
+                    db.execute('PRAGMA synchronous=FULL')
+                    db.execute('BEGIN IMMEDIATE')
+                    if db.execute('SELECT version,deployment FROM metadata').fetchall() != [(1,self.deployment)]:
+                        raise IncrementalError('Agent deployment or schema mismatch.')
+                    yield db
+            except sqlite3.Error:
+                raise IncrementalError('Agent evidence transaction failed.') from None
+        return transaction()
+
+    @staticmethod
+    def _identity(instance_id, server):
+        from .deadlocks import _text
+        if type(instance_id) is not int or not 1 <= instance_id <= 2147483647:
+            raise IncrementalError('Invalid registered instance ID.')
+        return _text(server,128).casefold()
+
+    def enroll(self, instance_id, anchor, *, expected_server, authorized=False):
+        server = self._identity(instance_id, expected_server)
+        if authorized is not True or not _row(anchor):
+            raise IncrementalError('Explicit retained-anchor enrollment required.')
+        with self._transaction() as db:
+            if db.execute('SELECT 1 FROM source WHERE instance_id=?',(instance_id,)).fetchone():
+                raise IncrementalError('Agent source already enrolled; no automatic reset.')
+            db.execute('INSERT INTO source VALUES (?,?,?,?,?)', (instance_id,server,anchor.position,anchor.fingerprint,anchor.status))
+
+    @staticmethod
+    def _anchor(db, instance_id, server):
+        row = db.execute('SELECT server,position,fingerprint,status FROM source WHERE instance_id=?',(instance_id,)).fetchone()
+        if row is None or row[0] != server or not _row(HistoryRow(*row[1:])):
+            raise IncrementalError('Agent source missing or mismatched.')
+        return HistoryRow(*row[1:])
+
+    def anchor(self, instance_id, *, expected_server):
+        server = self._identity(instance_id, expected_server)
+        with self._transaction() as db:
+            return self._anchor(db,instance_id,server)
+
+    def observe_result_sets(self, instance_id, result_sets, *, expected_server):
+        """Persist only fully consumed diagnostic result sets; validate again under lock."""
+        return self.observe(instance_id, _agent_page(result_sets), expected_server=expected_server)
+
+    def observe(self, instance_id, page, *, expected_server):
+        """Revalidate original evidence under lock, atomically save rows and anchor.
+
+        Stale/replayed pages cannot advance. Local evidence is not certified
+        coverage, nor permission to ingest centrally. Errors roll back both.
+        """
+        server = self._identity(instance_id, expected_server)
+        with self._transaction() as db:
+            previous = self._anchor(db,instance_id,server)
+            result = assess_history_page(page,previous,expected_server=server)
+            if result.status != 'DIAGNOSTIC_PAGE':
+                return result
+            db.executemany('INSERT INTO evidence VALUES (?,?,?,?)',
+                           [(instance_id,r.position,r.fingerprint,r.status) for r in result.rows])
+            anchor = result.next_anchor
+            db.execute('UPDATE source SET position=?,fingerprint=?,status=? WHERE instance_id=?',
+                       (anchor.position,anchor.fingerprint,anchor.status,instance_id))
+            return result
